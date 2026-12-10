@@ -31,6 +31,7 @@ export function TiltCard({
   });
 
   function onMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

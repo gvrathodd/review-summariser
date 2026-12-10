@@ -274,7 +274,7 @@ export default function App() {
       <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-12 lg:px-8">
         {/* Left Control Rail (4 cols) */}
         <aside className="lg:col-span-4">
-          <div className="hud-glass-elevated sticky top-[72px] rounded-2xl p-5">
+          <div className="hud-glass-elevated rounded-2xl p-4 sm:p-5 lg:sticky lg:top-[72px]">
             <h1 className="font-grotesk text-xl font-semibold tracking-tight text-white">
               Ingest &amp; Configure
             </h1>
@@ -355,7 +355,7 @@ export default function App() {
                   value={pasteText}
                   onChange={(e) => setPasteText(e.target.value)}
                   placeholder="Paste reviews here, separated by a blank line…"
-                  className="w-full rounded-xl border border-white/10 bg-black/40 p-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#F97316] focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-black/40 p-3 text-base text-zinc-100 placeholder:text-zinc-500 focus:border-[#F97316] focus:outline-none sm:text-xs"
                 />
               )}
 
@@ -369,7 +369,7 @@ export default function App() {
             </div>
 
             <details className="mt-4 border-t border-white/[0.08] pt-3">
-              <summary className="cursor-pointer font-mono text-[11px] text-zinc-400 hover:text-white">
+              <summary className="min-h-[36px] cursor-pointer py-1 font-mono text-[11px] text-zinc-400 hover:text-white">
                 Reply signature &amp; routing
               </summary>
               <div className="mt-3 space-y-2.5">
@@ -384,7 +384,7 @@ export default function App() {
                       value={val as string}
                       onChange={(e) => (setter as (v: string) => void)(e.target.value)}
                       placeholder={ph as string}
-                      className="w-full rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 text-xs text-white placeholder:text-zinc-600 focus:border-[#F97316] focus:outline-none"
+                      className="min-h-[40px] w-full rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 text-base text-white placeholder:text-zinc-600 focus:border-[#F97316] focus:outline-none sm:min-h-0 sm:text-xs"
                     />
                   </label>
                 ))}
@@ -393,7 +393,7 @@ export default function App() {
                   <select
                     value={scope}
                     onChange={(e) => setScope(e.target.value)}
-                    className="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-1.5 text-xs text-white focus:border-[#F97316] focus:outline-none"
+                    className="min-h-[40px] w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-1.5 text-base text-white focus:border-[#F97316] focus:outline-none sm:min-h-0 sm:text-xs"
                   >
                     <option value="negative">Negative &amp; mixed reviews</option>
                     <option value="all">All reviews</option>
@@ -407,7 +407,7 @@ export default function App() {
               disabled={running}
               whileTap={{ scale: 0.96 }}
               onClick={runAnalysis}
-              className="mt-4 flex h-10 w-full items-center justify-center rounded-xl bg-[#F97316] font-mono text-xs font-semibold text-black transition-opacity disabled:cursor-progress disabled:opacity-50"
+              className="mt-4 flex h-11 w-full items-center justify-center rounded-xl bg-[#F97316] font-mono text-xs font-semibold text-black transition-opacity disabled:cursor-progress disabled:opacity-50 sm:h-10"
             >
               {running ? "Analysing…" : "Run analysis"}
             </motion.button>
@@ -521,7 +521,7 @@ export default function App() {
                     · {report.seconds} s
                   </p>
 
-                  <div className="mt-5 grid grid-cols-2 divide-x divide-white/10 border-y border-white/10 sm:grid-cols-6">
+                  <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-3 lg:grid-cols-6">
                     {[
                       [report.stats.analysed, "Analysed"],
                       [report.stats.average_rating ?? "–", "Avg / 5"],
@@ -530,7 +530,7 @@ export default function App() {
                       [report.themes.length, "Themes"],
                       [report.stats.urgent.length, "Urgent"],
                     ].map(([val, lbl]) => (
-                      <div key={lbl as string} className="px-3 py-3 first:pl-0">
+                      <div key={lbl as string} className="bg-[#09090b]/90 px-3.5 py-3">
                         <div className="font-grotesk text-xl font-semibold text-white">{val}</div>
                         <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                           {lbl}
@@ -775,18 +775,18 @@ export default function App() {
                     <h2 className="font-grotesk text-base font-semibold tracking-tight text-white">
                       Review Ledger
                     </h2>
-                    <div className="flex gap-2">
+                    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                       <input
                         type="search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Filter text or theme…"
-                        className="rounded-lg border border-white/10 bg-black/40 px-3 py-1 text-xs text-white placeholder:text-zinc-500 focus:border-[#F97316] focus:outline-none"
+                        className="min-h-[40px] w-full rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 text-base text-white placeholder:text-zinc-500 focus:border-[#F97316] focus:outline-none sm:min-h-0 sm:w-48 sm:text-xs"
                       />
                       <select
                         value={filterSent}
                         onChange={(e) => setFilterSent(e.target.value)}
-                        className="rounded-lg border border-white/10 bg-zinc-950 px-2.5 py-1 text-xs text-white focus:border-[#F97316] focus:outline-none"
+                        className="min-h-[40px] w-full rounded-lg border border-white/10 bg-zinc-950 px-2.5 py-1.5 text-base text-white focus:border-[#F97316] focus:outline-none sm:min-h-0 sm:w-auto sm:text-xs"
                       >
                         <option value="">All sentiment</option>
                         <option value="positive">positive</option>

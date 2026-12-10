@@ -43,9 +43,10 @@ function KineticTerrain({ mode, shockNonce, pointerRef }: TerrainProps) {
 
     const isRunning = mode === "running";
     const isResults = mode === "results";
+    const isPortrait = state.size.width < 768;
 
     // Camera reactivity
-    const targetCamZ = isRunning ? 5.25 : isResults ? 6.5 : 6.0;
+    const targetCamZ = (isRunning ? 5.25 : isResults ? 6.5 : 6.0) + (isPortrait ? 0.9 : 0);
     const targetCamX = pointerRef.current.x * 0.4;
     const targetCamY = pointerRef.current.y * 0.25 + 0.35;
 
@@ -179,12 +180,22 @@ export function TerrainCanvas({
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
+    function update(cx: number, cy: number) {
+      pointerRef.current.x = (cx / window.innerWidth) * 2 - 1;
+      pointerRef.current.y = -((cy / window.innerHeight) * 2 - 1);
+    }
     function onMove(e: MouseEvent) {
-      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
+      update(e.clientX, e.clientY);
+    }
+    function onTouch(e: TouchEvent) {
+      if (e.touches[0]) update(e.touches[0].clientX, e.touches[0].clientY);
     }
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("touchmove", onTouch);
+    };
   }, []);
 
   return (
