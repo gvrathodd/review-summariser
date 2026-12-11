@@ -260,7 +260,7 @@ export default function App() {
               {health ? (health.ai ? "AI analysis on" : "Offline mode") : "checking…"}
             </span>
             <a
-              href="https://github.com/gvrathodd/review-summariser"
+              href="https://github.com/NeelMoradiya196/review-summariser"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded border border-white/10 px-2.5 py-1 font-mono text-[11px] text-zinc-400 transition-colors hover:border-[#F97316]/60 hover:text-white"
